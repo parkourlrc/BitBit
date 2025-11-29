@@ -1,0 +1,50 @@
+{
+  "apiConfig": {
+    "primary": "gemini-1",
+    "providers": [
+      {
+        "id": "gemini-1",
+        "name": "Gemini",
+        "provider": "gemini",
+        "apiKey": "",
+        "model": "gemini-1.5-flash"
+      },
+      {
+        "id": "openai-1",
+        "name": "OpenAI",
+        "provider": "openai",
+        "apiKey": "",
+        "model": "gpt-4o"
+      },
+      {
+        "id": "anthropic-1",
+        "name": "Anthropic",
+        "provider": "anthropic",
+        "apiKey": "",
+        "model": "claude-3-opus-20240229"
+      },
+      {
+        "id": "openai-compatible-1",
+        "name": "OpenAI Compatible",
+        "provider": "openai-compatible",
+        "apiKey": "",
+        "model": "",
+        "baseUrl": ""
+      }
+    ]
+  },
+  "language": "python",
+  "shortcuts": {
+    "toggleWindow": "CommandOrControl+B",
+    "moveLeft": "CommandOrControl+Left",
+    "moveRight": "CommandOrControl+Right",
+    "moveUp": "CommandOrControl+Up",
+    "moveDown": "CommandOrControl+Down",
+    "togglePromptMode": "CommandOrControl+M",
+    "decreaseOpacity": "CommandOrControl+[",
+    "increaseOpacity": "CommandOrControl+]",
+    "zoomOut": "CommandOrControl+-",
+    "resetZoom": "CommandOrControl+0",
+    "zoomIn": "CommandOrControl+="
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "node", // 更改为 "node" 适应 Electron 环境
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true, // 增加此项以兼容 CommonJS 模块
+    "target": "ES2020", // 适合 Electron 支持的 ES 版本
+    "lib": ["ESNext", "DOM"], // 包含 DOM 是为了 preload 脚本
+    "outDir": "dist-electron", // Electron 编译输出目录
+    "baseUrl": ".",
+  },
+  "include": ["vite.config.ts", "electron/**/*.ts"], // 包含 electron 目录下的所有 ts 文件
+  "exclude": ["node_modules"]
+}
