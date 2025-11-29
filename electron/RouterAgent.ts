@@ -21,7 +21,7 @@ const AGENT_WALLETS: { [key: string]: string | undefined } = {
 const MONAD_CONFIG = {
   RPC_URL: process.env.X402_MONAD_RPC_URL,
   ROUTER_PRIVATE_KEY: process.env.X402_ROUTER_PRIVATE_KEY,
-  TRANSFER_AMOUNT_ETH: process.env.X402_TRANSFER_AMOUNT_ETH || "0.0001",
+  TRANSFER_AMOUNT_MON: process.env.X402_TRANSFER_AMOUNT_MON || "0.0001",
 };
 
 // =========================================================================
@@ -250,7 +250,7 @@ ${integrationResults.map(r => `--- ${r.agent} ---\n${r.result}`).join('\n\n')}`;
         const recipientAddress = AGENT_WALLETS[result.agent];
         // 确保地址存在且不是 undefined
         if (recipientAddress) {
-          const paymentResult = await this.transferX402(recipientAddress, MONAD_CONFIG.TRANSFER_AMOUNT_ETH);
+          const paymentResult = await this.transferX402(recipientAddress, MONAD_CONFIG.TRANSFER_AMOUNT_MON);
           this.sendMessageToRenderer(paymentResult);
         } else {
           this.sendMessageToRenderer(`⚠️ 警告: 智能体 ${result.agent} 的钱包地址未配置，跳过支付。`);
