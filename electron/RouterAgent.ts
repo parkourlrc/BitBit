@@ -21,7 +21,7 @@ const AGENT_WALLETS: { [key: string]: string | undefined } = {
 const MONAD_CONFIG = {
   RPC_URL: process.env.X402_MONAD_RPC_URL,
   ROUTER_PRIVATE_KEY: process.env.X402_ROUTER_PRIVATE_KEY,
-  TRANSFER_AMOUNT_MON: process.env.X402_TRANSFER_AMOUNT_MON || "0.0001",
+  TRANSFER_AMOUNT_ETH: process.env.X402_TRANSFER_AMOUNT_ETH || "0.0001",
 };
 
 // =========================================================================
@@ -156,7 +156,7 @@ export class RouterAgent {
       // 检查是否配置
       if (!routerPrivateKey) {
           this.sendMessageToRenderer(`--- Router Agent 任务开始 ---\n\nRouter Agent 地址 (转出方): **私钥未配置**\n用户任务: **${userTask}**`);
-          throw new Error("ROUTER_PRIVATE_KEY 环境变量未设置，无法派生地址或进行转账。请检查 .env 文件加载。");
+          throw new Error("X402_ROUTER_PRIVATE_KEY 环境变量未设置，无法派生地址或进行转账。请检查 .env 文件加载。");
       }
 
       // 格式化私钥
@@ -250,7 +250,7 @@ ${integrationResults.map(r => `--- ${r.agent} ---\n${r.result}`).join('\n\n')}`;
         const recipientAddress = AGENT_WALLETS[result.agent];
         // 确保地址存在且不是 undefined
         if (recipientAddress) {
-          const paymentResult = await this.transferX402(recipientAddress, MONAD_CONFIG.TRANSFER_AMOUNT_MON);
+          const paymentResult = await this.transferX402(recipientAddress, MONAD_CONFIG.TRANSFER_AMOUNT_ETH);
           this.sendMessageToRenderer(paymentResult);
         } else {
           this.sendMessageToRenderer(`⚠️ 警告: 智能体 ${result.agent} 的钱包地址未配置，跳过支付。`);

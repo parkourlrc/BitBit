@@ -11,8 +11,8 @@ import path from 'path'; // 导入 path 模块
 
 // 在应用程序启动时加载 .env 文件，确保环境变量在所有模块中都可用
 // 使用 __dirname 确保路径解析正确，即使在生产环境中也指向 project root
-dotenv.config({ path: path.resolve(app.getAppPath(), '.env') });
-dotenv.config({ path: path.resolve(app.getAppPath(), '.env.local'), override: true });
+dotenv.config({ path: path.join(__dirname, '..', '.env') });
+dotenv.config({ path: path.join(__dirname, '..', '.env.local'), override: true });
 
 export class AppState {
   private static instance: AppState | null = null

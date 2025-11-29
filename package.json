@@ -4,8 +4,8 @@
   "main": "./dist-electron/main.js",
   "scripts": {
     "clean": "rimraf dist dist-electron",
-    "dev": "dotenv -e ./.env -- vite",
-    "start": "dotenv -e ./.env -- vite",
+    "dev": "vite",
+    "start": "vite",
     "build": "npm run clean && vite build && tsc -p electron/tsconfig.json",
     "preview": "vite preview",
     "package-win": "cross-env ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ npm run build && electron-builder build --win",
@@ -17,7 +17,8 @@
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
-      "package.json"
+      "package.json",
+      ".env"
     ],
     "asarUnpack": [
       "**/*.node",
